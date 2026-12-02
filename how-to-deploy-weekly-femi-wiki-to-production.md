@@ -6,22 +6,28 @@
    that follow merge on their own once green. The other extensions follow the
    branches in `extensions.json` and are bumped by a monthly workflow on
    [femiwiki/docker-mediawiki].
+
 2. Wait for the image build. The [Github workflow page] shows it, and when it
    finishes a pull request bumping the image tag opens on [femiwiki/infra] by
    itself. Nothing needs copying by hand.
+
 3. **Decide whether this release carries a schema change**, and if it does, read
    [Releases that change the schema](#releases-that-change-the-schema) below
    before going on. A release that needs `update.php` is not a zero-downtime
    release.
+
 4. Make sure the database backup is stored well.
+
 5. Approve the `docker` environment on the bump pull request's run under
    [infra Actions]. **The approval is what applies to production, not the
    merge.** It is offered only once the pull request's required checks pass
    and it has no conflict. A branch behind `main` may still be applied: the
    apply makes a fresh plan and refuses if `main` changed the same workspace,
    in which case merge `main` into the branch and approve the new run.
+
 6. Watch the apply. On success it re-plans on the same runner, fails if
    anything is left over, and merges the pull request itself.
+
 7. Check that the wiki is up, and that the container generation moved:
 
    ```sh
