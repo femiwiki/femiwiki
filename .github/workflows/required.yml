@@ -23,6 +23,20 @@ jobs:
     permissions:
       contents: read
 
+  hooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: node --test '.claude/hooks/*.test.mts'
+
   required-gate:
     uses: femiwiki/.github/.github/workflows/required-gate.yml@f487291cb3eeddfc9d68f744e6c040aa24bee6aa
     permissions:
@@ -31,7 +45,7 @@ jobs:
   # The one check branch protection requires. What has to pass is the
   # workflows called above, so adding a check does not touch femiwiki/infra.
   required:
-    needs: [long-comments, shared-lint, required-gate]
+    needs: [long-comments, shared-lint, hooks, required-gate]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
